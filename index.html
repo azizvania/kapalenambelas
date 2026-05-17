@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Alumni Teknik Perkapalan UNDIP · Angkatan 2016</title>
+  <meta name="description" content="Rumah digital Alumni Teknik Perkapalan Universitas Diponegoro — temukan rekan, baca artikel, ikut kegiatan, dan kembangkan karir." />
+
+  <!-- Tailwind via Play CDN (replace with build in production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- SwiperJS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- App styles (must come after Tailwind) -->
+  <link rel="stylesheet" href="/src/styles/main.css" />
+
+  <!-- Env (placeholder fallback works) -->
+  <script src="/env.js" onerror="console.warn('env.js not found — using placeholders')"></script>
+</head>
+<body class="bg-[#fafbfc]">
+
+  <div id="navbar"></div>
+
+  <!-- ========================================================== HERO -->
+  <section class="relative overflow-hidden hero-gradient hero-grid text-white">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32 lg:pt-28 lg:pb-44 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 ring-1 ring-white/20 text-xs font-medium text-gold-300 mb-6 backdrop-blur-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+          Angkatan 2016 · Teknik Perkapalan UNDIP
+        </div>
+        <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+          Rumah Digital
+          <span class="italic font-display-italic text-gold-400">Alumni Perkapalan</span>
+          Universitas Diponegoro
+        </h1>
+        <p class="mt-6 text-lg text-slate-300 max-w-xl leading-relaxed">
+          Satu portal untuk jaringan alumni, kabar industri maritim, kegiatan, dan kesempatan
+          karir. Dibangun dari, oleh, dan untuk keluarga besar Teknik Perkapalan.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="/register.html" class="btn btn-gold">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+            Daftar Alumni
+          </a>
+          <a href="/alumni.html" class="btn bg-white/10 hover:bg-white/20 text-white ring-1 ring-white/20 backdrop-blur-sm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            Cari Alumni
+          </a>
+          <a href="/events.html" class="btn btn-ghost text-white hover:bg-white/10">
+            Lihat Kegiatan →
+          </a>
+        </div>
+
+        <!-- Mini search bar -->
+        <div class="mt-10 reveal reveal-delay-2 max-w-xl">
+          <form id="hero-search" class="flex bg-white rounded-full p-1.5 shadow-2xl shadow-navy-950/40">
+            <input id="hero-search-input"
+                   class="flex-1 px-4 py-2.5 text-navy-900 text-sm placeholder:text-slate-400 bg-transparent outline-none rounded-full"
+                   placeholder="Cari nama, angkatan, perusahaan, atau lokasi..." />
+            <button class="btn btn-primary !py-2.5 !px-5 !text-sm">Cari</button>
+          </form>
+          <div id="hero-search-results"
+               class="hidden mt-3 bg-white rounded-2xl shadow-2xl ring-1 ring-slate-200 max-h-80 overflow-y-auto thin-scroll"></div>
+        </div>
+      </div>
+
+      <!-- Decorative building / stat panel -->
+      <div class="hidden lg:block reveal reveal-delay-2">
+        <div class="relative">
+          <!-- Building silhouette (Widya Puraya inspired vector) -->
+          <svg viewBox="0 0 500 500" class="w-full drop-shadow-2xl">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"  stop-color="#d4af37" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"  stop-color="#ffffff" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/>
+              </linearGradient>
+            </defs>
+            <circle cx="250" cy="240" r="200" fill="url(#bg)"/>
+            <!-- main building -->
+            <g fill="url(#bld)" stroke="rgba(255,255,255,0.6)" stroke-width="1">
+              <rect x="160" y="180" width="180" height="240" rx="2"/>
+              <rect x="220" y="120" width="60"  height="60" />
+              <polygon points="220,120 250,90 280,120"/>
+              <!-- side wings -->
+              <rect x="100" y="240" width="60" height="180"/>
+              <rect x="340" y="240" width="60" height="180"/>
+              <!-- windows grid -->
+              <g fill="rgba(14,34,64,0.55)">
+                <rect x="175" y="200" width="15" height="20"/><rect x="200" y="200" width="15" height="20"/><rect x="225" y="200" width="15" height="20"/><rect x="260" y="200" width="15" height="20"/><rect x="285" y="200" width="15" height="20"/><rect x="310" y="200" width="15" height="20"/>
+                <rect x="175" y="240" width="15" height="20"/><rect x="200" y="240" width="15" height="20"/><rect x="225" y="240" width="15" height="20"/><rect x="260" y="240" width="15" height="20"/><rect x="285" y="240" width="15" height="20"/><rect x="310" y="240" width="15" height="20"/>
+                <rect x="175" y="280" width="15" height="20"/><rect x="200" y="280" width="15" height="20"/><rect x="225" y="280" width="15" height="20"/><rect x="260" y="280" width="15" height="20"/><rect x="285" y="280" width="15" height="20"/><rect x="310" y="280" width="15" height="20"/>
+                <rect x="175" y="320" width="15" height="20"/><rect x="200" y="320" width="15" height="20"/><rect x="225" y="320" width="15" height="20"/><rect x="260" y="320" width="15" height="20"/><rect x="285" y="320" width="15" height="20"/><rect x="310" y="320" width="15" height="20"/>
+                <rect x="115" y="270" width="12" height="18"/><rect x="135" y="270" width="12" height="18"/>
+                <rect x="115" y="310" width="12" height="18"/><rect x="135" y="310" width="12" height="18"/>
+                <rect x="115" y="350" width="12" height="18"/><rect x="135" y="350" width="12" height="18"/>
+                <rect x="353" y="270" width="12" height="18"/><rect x="373" y="270" width="12" height="18"/>
+                <rect x="353" y="310" width="12" height="18"/><rect x="373" y="310" width="12" height="18"/>
+                <rect x="353" y="350" width="12" height="18"/><rect x="373" y="350" width="12" height="18"/>
+              </g>
+              <!-- entrance -->
+              <rect x="240" y="370" width="20" height="50" fill="rgba(212,175,55,0.85)"/>
+            </g>
+            <!-- ground line -->
+            <line x1="50" y1="420" x2="450" y2="420" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+            <!-- ship -->
+            <g opacity="0.5">
+              <path d="M 50 460 L 100 460 L 110 445 L 40 445 Z" fill="rgba(212,175,55,0.7)"/>
+              <rect x="65" y="425" width="20" height="20" fill="rgba(255,255,255,0.5)"/>
+            </g>
+          </svg>
+          <!-- floating chip -->
+          <div class="absolute -left-6 top-1/3 bg-white text-navy-900 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 ring-1 ring-slate-200">
+            <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-900 grid place-content-center text-base">⚓</span>
+            <div>
+              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">Engineering since</div>
+              <div class="text-lg font-display font-bold">1995</div>
+            </div>
+          </div>
+          <div class="absolute -right-4 bottom-10 bg-white text-navy-900 px-4 py-3 rounded-2xl shadow-xl ring-1 ring-slate-200">
+            <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">Status</div>
+            <div class="text-sm font-semibold flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              Aktif & Berkembang
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- bottom wave -->
+    <svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,40 C320,80 720,0 1440,40 L1440,80 L0,80 Z" fill="#fafbfc"/>
+    </svg>
+  </section>
+
+  <!-- ========================================================== STATS -->
+  <section class="-mt-16 relative z-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="card card-hover p-6 reveal">
+        <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Total Alumni</div>
+        <div class="mt-2 font-display text-4xl font-bold text-navy-900" data-stat="total_alumni">0</div>
+        <div class="mt-1 text-xs text-slate-500">Tersebar di seluruh nusantara</div>
+      </div>
+      <div class="card card-hover p-6 reveal reveal-delay-1">
+        <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Angkatan</div>
+        <div class="mt-2 font-display text-4xl font-bold text-navy-900" data-stat="total_angkatan">0</div>
+        <div class="mt-1 text-xs text-slate-500">Generasi engineer maritim</div>
+      </div>
+      <div class="card card-hover p-6 reveal reveal-delay-2">
+        <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Bekerja</div>
+        <div class="mt-2 font-display text-4xl font-bold text-gold-600" data-stat="total_bekerja">0</div>
+        <div class="mt-1 text-xs text-slate-500">Industri & korporasi</div>
+      </div>
+      <div class="card card-hover p-6 reveal reveal-delay-3">
+        <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Wirausaha</div>
+        <div class="mt-2 font-display text-4xl font-bold text-gold-600" data-stat="total_wirausaha">0</div>
+        <div class="mt-1 text-xs text-slate-500">Membangun ekonomi maritim</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== MARQUEE -->
+  <section class="mt-16 bg-navy-900 text-white">
+    <div class="marquee py-3">
+      <div class="marquee__track text-sm" id="marquee-track">
+        <span class="opacity-60">Memuat pengumuman...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== ARTICLES -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+      <div>
+        <div class="badge badge-gold mb-3">Editorial</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
+          Cerita & wawasan terbaru
+        </h2>
+        <p class="mt-2 text-slate-600 max-w-xl">Dari ruang kelas hingga galangan kapal — kisah alumni yang menginspirasi.</p>
+      </div>
+      <a href="/articles.html" class="btn btn-outline btn-sm">Lihat Semua Artikel →</a>
+    </div>
+
+    <div class="swiper article-swiper">
+      <div class="swiper-wrapper" id="articles-track">
+        <!-- skeleton -->
+        <div class="swiper-slide"><div class="skeleton h-80 rounded-2xl"></div></div>
+        <div class="swiper-slide"><div class="skeleton h-80 rounded-2xl"></div></div>
+        <div class="swiper-slide"><div class="skeleton h-80 rounded-2xl"></div></div>
+      </div>
+      <div class="swiper-pagination !relative !mt-8"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================== JOBS -->
+  <section class="bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+        <div>
+          <div class="badge badge-navy mb-3">Karir</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
+            Lowongan terkini untuk alumni
+          </h2>
+          <p class="mt-2 text-slate-600 max-w-xl">Posisi pilihan di industri maritim, manufaktur, energi, dan konsultasi.</p>
+        </div>
+        <a href="/jobs.html" class="btn btn-outline btn-sm">Semua Lowongan →</a>
+      </div>
+
+      <div id="jobs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="skeleton h-44 rounded-2xl"></div>
+        <div class="skeleton h-44 rounded-2xl"></div>
+        <div class="skeleton h-44 rounded-2xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== EVENTS -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+      <div>
+        <div class="badge badge-gold mb-3">Agenda</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
+          Kegiatan yang akan datang
+        </h2>
+        <p class="mt-2 text-slate-600 max-w-xl">Reuni, kuliah tamu, sharing session — jangan sampai ketinggalan.</p>
+      </div>
+      <a href="/events.html" class="btn btn-outline btn-sm">Kalender Lengkap →</a>
+    </div>
+
+    <div class="swiper events-swiper">
+      <div class="swiper-wrapper" id="events-track">
+        <div class="swiper-slide"><div class="skeleton h-72 rounded-2xl"></div></div>
+        <div class="swiper-slide"><div class="skeleton h-72 rounded-2xl"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== CTA -->
+  <section class="px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="max-w-6xl mx-auto rounded-3xl overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white relative">
+      <div aria-hidden="true" class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top_right,#d4af37_0,transparent_50%)]"></div>
+      <div class="relative px-8 py-16 lg:px-16 lg:py-20 grid lg:grid-cols-5 gap-10 items-center">
+        <div class="lg:col-span-3">
+          <div class="badge badge-gold mb-4">Bergabunglah</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold leading-tight">
+            Sudah jadi alumni? <br/>
+            <span class="text-gold-400 italic">Mari satukan jejak.</span>
+          </h2>
+          <p class="mt-4 text-slate-300 max-w-xl">
+            Daftar gratis sekarang — perbarui profilmu, baca artikel sesama alumni,
+            temukan kesempatan karir, dan jangan lewatkan reuni angkatan.
+          </p>
+        </div>
+        <div class="lg:col-span-2 flex lg:justify-end">
+          <div class="flex flex-wrap gap-3">
+            <a href="/register.html" class="btn btn-gold">Daftar Sekarang</a>
+            <a href="/login.html"    class="btn bg-white/10 hover:bg-white/20 text-white ring-1 ring-white/20">Sudah Punya Akun?</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script type="module" src="/src/pages/home.js"></script>
+</body>
+</html>
