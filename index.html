@@ -4,273 +4,613 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portal Alumni Teknik Perkapalan UNDIP · Angkatan 2016</title>
-  <meta name="description" content="Rumah digital Alumni Teknik Perkapalan Universitas Diponegoro — temukan rekan, baca artikel, ikut kegiatan, dan kembangkan karir." />
+  <meta name="description" content="Rumah digital Alumni Teknik Perkapalan Universitas Diponegoro Angkatan 2016 — artikel, galeri, karir, dan agenda kegiatan." />
 
-  <!-- Tailwind via Play CDN (replace with build in production) -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
 
-  <!-- SwiperJS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 600:'#2a5580', 700:'#1d3f5e', 800:'#15314c', 900:'#0f2439', 950:'#0a1a2f' },
+            gold: { 300:'#f0d896', 400:'#e6c463', 500:'#cf9f38', 600:'#b98a2b', 700:'#946e1f' },
+          },
+          fontFamily: {
+            display: ['Fraunces','Georgia','serif'],
+            sans: ['Inter','system-ui','sans-serif'],
+            mono: ['"Space Mono"','ui-monospace','monospace'],
+          },
+        },
+      },
+    };
+  </script>
 
-  <!-- App styles (must come after Tailwind) -->
-  <link rel="stylesheet" href="/src/styles/main.css" />
+  <style>
+    :root{
+      --navy-950:#0a1a2f; --navy-900:#0f2439; --navy-800:#15314c; --navy-700:#1d3f5e; --navy-600:#2a5580;
+      --gold-700:#946e1f; --gold-600:#b98a2b; --gold-500:#cf9f38; --gold-400:#e6c463; --gold-300:#f0d896;
+      --paper:#fafbfc; --line:#e8edf3;
+    }
+    html{ scroll-behavior:smooth; }
+    body{ font-family:'Inter',system-ui,sans-serif; color:#0f1b2a; background:var(--paper); -webkit-font-smoothing:antialiased; }
+    .font-display{ font-family:'Fraunces',Georgia,serif; letter-spacing:-.015em; }
+    .font-mono{ font-family:'Space Mono',ui-monospace,monospace; }
 
-  <!-- Env (placeholder fallback works) -->
-  <script src="/env.js" onerror="console.warn('env.js not found — using placeholders')"></script>
+    section[id]{ scroll-margin-top:5rem; }
+
+    /* Eyebrow / technical label */
+    .eyebrow{ font-family:'Space Mono',monospace; text-transform:uppercase; letter-spacing:.2em; font-size:.7rem; }
+
+    /* Cards & controls — mirrors the existing portal design language */
+    .card{ background:#fff; border-radius:1rem; border:1px solid var(--line);
+      box-shadow:0 1px 2px rgba(15,36,57,.04), 0 14px 30px -18px rgba(15,36,57,.18); }
+    .btn{ display:inline-flex; align-items:center; gap:.5rem; font-weight:600; border-radius:.7rem;
+      padding:.72rem 1.2rem; font-size:.925rem; line-height:1; cursor:pointer; border:1px solid transparent;
+      transition:transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease; text-decoration:none; }
+    .btn:active{ transform:translateY(1px); }
+    .btn-primary{ background:var(--navy-900); color:#fff; }
+    .btn-primary:hover{ background:var(--navy-950); box-shadow:0 10px 24px -12px rgba(10,26,47,.6); }
+    .btn-gold{ background:linear-gradient(135deg,var(--gold-400),var(--gold-600)); color:var(--navy-950); }
+    .btn-gold:hover{ filter:brightness(1.04); box-shadow:0 10px 24px -12px rgba(185,138,43,.7); }
+    .btn-outline{ background:transparent; border-color:rgba(255,255,255,.35); color:#fff; }
+    .btn-outline:hover{ border-color:var(--gold-400); color:var(--gold-300); }
+    .btn-ghost{ background:transparent; color:var(--navy-800); }
+    .btn-ghost:hover{ color:var(--navy-950); }
+
+    .badge{ display:inline-flex; align-items:center; gap:.35rem; font-size:.72rem; font-weight:600;
+      padding:.28rem .6rem; border-radius:.5rem; letter-spacing:.01em; }
+    .badge-gold{ background:rgba(207,159,56,.14); color:var(--gold-700); }
+    .badge-navy{ background:rgba(21,49,76,.08); color:var(--navy-800); }
+
+    .link-more{ display:inline-flex; align-items:center; gap:.4rem; font-weight:600; font-size:.9rem; color:var(--navy-800);
+      transition:gap .2s ease, color .2s ease; }
+    .link-more:hover{ color:var(--gold-700); gap:.65rem; }
+
+    /* Hero grid texture */
+    .hero-grid{ position:relative; }
+    .hero-grid::before{ content:""; position:absolute; inset:0;
+      background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size:56px 56px; -webkit-mask-image:radial-gradient(ellipse 90% 80% at 20% 0%, #000 40%, transparent 85%);
+      mask-image:radial-gradient(ellipse 90% 80% at 20% 0%, #000 40%, transparent 85%); pointer-events:none; }
+
+    /* Sheer / waterline motif — the signature element */
+    .wave-line{ fill:none; stroke-width:1.1; vector-effect:non-scaling-stroke; }
+    @media (prefers-reduced-motion:no-preference){
+      .draw .wave-line{ stroke-dasharray:1; stroke-dashoffset:1; animation:draw 2.2s cubic-bezier(.65,0,.35,1) forwards; animation-delay:calc(var(--i,0)*70ms); }
+    }
+    @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+    /* Reveal on scroll */
+    .reveal{ opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease; }
+    .reveal.in{ opacity:1; transform:none; }
+    @media (prefers-reduced-motion:reduce){
+      html{ scroll-behavior:auto; }
+      .reveal{ opacity:1; transform:none; transition:none; }
+      .draw .wave-line{ stroke-dashoffset:0; }
+    }
+
+    /* Stat card lift */
+    .stat-card{ transition:transform .25s ease, box-shadow .25s ease; }
+    .stat-card:hover{ transform:translateY(-3px); box-shadow:0 24px 40px -24px rgba(15,36,57,.3); }
+
+    .art-card, .job-row, .g-tile{ transition:transform .25s ease, box-shadow .25s ease, border-color .2s ease; }
+    .art-card:hover{ transform:translateY(-4px); box-shadow:0 26px 44px -26px rgba(15,36,57,.32); }
+    .job-row:hover{ border-color:var(--gold-400); box-shadow:0 16px 30px -22px rgba(15,36,57,.3); }
+
+    /* Duotone banners for article thumbs */
+    .duotone{ position:relative; overflow:hidden; }
+    .duotone > svg.motif{ position:absolute; inset:0; width:100%; height:100%; color:#fff; opacity:.28; }
+
+    /* Gallery masonry */
+    .masonry{ column-count:3; column-gap:1rem; }
+    @media (max-width:900px){ .masonry{ column-count:2; } }
+    @media (max-width:560px){ .masonry{ column-count:1; } }
+    .g-tile{ break-inside:avoid; margin-bottom:1rem; border-radius:.9rem; overflow:hidden; position:relative; cursor:pointer; display:block; width:100%; border:1px solid var(--line); }
+    .g-tile:hover{ transform:translateY(-3px); box-shadow:0 22px 40px -24px rgba(15,36,57,.4); }
+    .g-tile .cap{ position:absolute; left:0; right:0; bottom:0; padding:.7rem .8rem; color:#fff;
+      background:linear-gradient(to top, rgba(10,26,47,.82), rgba(10,26,47,0)); }
+
+    /* Lightbox */
+    #lb{ position:fixed; inset:0; z-index:120; background:rgba(6,15,26,.9); display:none; align-items:center; justify-content:center; }
+    #lb.open{ display:flex; }
+
+    /* Mobile menu */
+    #mobileMenu{ display:none; }
+    #mobileMenu.open{ display:block; }
+  </style>
 </head>
+
 <body class="bg-[#fafbfc]">
 
-  <div id="navbar"></div>
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 bg-navy-950/85 backdrop-blur-md border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3 text-white">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 grid place-content-center text-navy-950">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/></svg>
+        </span>
+        <span class="leading-tight">
+          <span class="font-display font-semibold block text-[15px]">Alumni TP UNDIP</span>
+          <span class="eyebrow text-gold-400/90 block text-[.6rem]">Angkatan 2016</span>
+        </span>
+      </a>
 
-  <!-- ========================================================== HERO -->
-  <section class="relative overflow-hidden hero-gradient hero-grid text-white">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-32 lg:pt-28 lg:pb-44 grid lg:grid-cols-2 gap-12 items-center">
-      <div class="reveal">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 ring-1 ring-white/20 text-xs font-medium text-gold-300 mb-6 backdrop-blur-sm">
-          <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
-          Angkatan 2016 · Teknik Perkapalan UNDIP
-        </div>
-        <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
-          Rumah Digital
-          <span class="italic font-display-italic text-gold-400">Alumni Perkapalan</span>
-          Universitas Diponegoro
+      <div class="hidden lg:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#artikel" class="hover:text-white transition">Artikel</a>
+        <a href="#galeri" class="hover:text-white transition">Galeri</a>
+        <a href="#karir" class="hover:text-white transition">Karir</a>
+        <a href="#agenda" class="hover:text-white transition">Agenda</a>
+        <a href="alumni.html" class="hover:text-white transition">Direktori</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="login.html" class="btn btn-gold text-sm hidden sm:inline-flex">Masuk</a>
+        <button id="menuBtn" class="lg:hidden p-2 text-white" aria-label="Buka menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobileMenu" class="lg:hidden border-t border-white/10 bg-navy-950/95 backdrop-blur">
+      <div class="px-6 py-4 flex flex-col gap-3 text-slate-200 text-sm">
+        <a href="#artikel" class="py-1">Artikel</a>
+        <a href="#galeri" class="py-1">Galeri</a>
+        <a href="#karir" class="py-1">Karir</a>
+        <a href="#agenda" class="py-1">Agenda</a>
+        <a href="alumni.html" class="py-1">Direktori Alumni</a>
+        <a href="login.html" class="btn btn-gold text-sm mt-2 justify-center">Masuk</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 1 · HERO ================= -->
+  <section id="top" class="relative bg-navy-950 text-white hero-grid overflow-hidden">
+    <svg id="heroWaves" class="draw absolute right-0 top-0 h-full w-[70%] max-w-none opacity-90 pointer-events-none" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"></svg>
+    <div class="absolute -right-24 -bottom-40 w-[42rem] h-[42rem] rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-gold-400">Teknik Perkapalan · UNDIP · Angkatan 2016</p>
+        <h1 class="font-display font-semibold text-5xl sm:text-6xl lg:text-7xl mt-5 leading-[1.02]">
+          Satu haluan<br/>sejak <span class="text-gold-400 italic font-medium">2016</span>.
         </h1>
         <p class="mt-6 text-lg text-slate-300 max-w-xl leading-relaxed">
-          Satu portal untuk jaringan alumni, kabar industri maritim, kegiatan, dan kesempatan
-          karir. Dibangun dari, oleh, dan untuk keluarga besar Teknik Perkapalan.
+          Rumah bagi Alumni Teknik Perkapalan Universitas Diponegoro Angkatan 2016.
+          Kabar terbaru, peluang karir, agenda, dan kenangan — semua di satu tempat.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a href="/register.html" class="btn btn-gold">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
-            Daftar Alumni
+          <a href="alumni.html" class="btn btn-gold">
+            Lihat Direktori Alumni
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a href="/alumni.html" class="btn bg-white/10 hover:bg-white/20 text-white ring-1 ring-white/20 backdrop-blur-sm">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            Cari Alumni
-          </a>
-          <a href="/events.html" class="btn btn-ghost text-white hover:bg-white/10">
-            Lihat Kegiatan →
-          </a>
+          <a href="register.html" class="btn btn-outline">Daftar sebagai alumni</a>
         </div>
-
-        <!-- Mini search bar -->
-        <div class="mt-10 reveal reveal-delay-2 max-w-xl">
-          <form id="hero-search" class="flex bg-white rounded-full p-1.5 shadow-2xl shadow-navy-950/40">
-            <input id="hero-search-input"
-                   class="flex-1 px-4 py-2.5 text-navy-900 text-sm placeholder:text-slate-400 bg-transparent outline-none rounded-full"
-                   placeholder="Cari nama, angkatan, perusahaan, atau lokasi..." />
-            <button class="btn btn-primary !py-2.5 !px-5 !text-sm">Cari</button>
-          </form>
-          <div id="hero-search-results"
-               class="hidden mt-3 bg-white rounded-2xl shadow-2xl ring-1 ring-slate-200 max-h-80 overflow-y-auto thin-scroll"></div>
-        </div>
-      </div>
-
-      <!-- Decorative building / stat panel -->
-      <div class="hidden lg:block reveal reveal-delay-2">
-        <div class="relative">
-          <!-- Building silhouette (Widya Puraya inspired vector) -->
-          <svg viewBox="0 0 500 500" class="w-full drop-shadow-2xl">
-            <defs>
-              <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"  stop-color="#d4af37" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%"  stop-color="#ffffff" stop-opacity="0.85"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/>
-              </linearGradient>
-            </defs>
-            <circle cx="250" cy="240" r="200" fill="url(#bg)"/>
-            <!-- main building -->
-            <g fill="url(#bld)" stroke="rgba(255,255,255,0.6)" stroke-width="1">
-              <rect x="160" y="180" width="180" height="240" rx="2"/>
-              <rect x="220" y="120" width="60"  height="60" />
-              <polygon points="220,120 250,90 280,120"/>
-              <!-- side wings -->
-              <rect x="100" y="240" width="60" height="180"/>
-              <rect x="340" y="240" width="60" height="180"/>
-              <!-- windows grid -->
-              <g fill="rgba(14,34,64,0.55)">
-                <rect x="175" y="200" width="15" height="20"/><rect x="200" y="200" width="15" height="20"/><rect x="225" y="200" width="15" height="20"/><rect x="260" y="200" width="15" height="20"/><rect x="285" y="200" width="15" height="20"/><rect x="310" y="200" width="15" height="20"/>
-                <rect x="175" y="240" width="15" height="20"/><rect x="200" y="240" width="15" height="20"/><rect x="225" y="240" width="15" height="20"/><rect x="260" y="240" width="15" height="20"/><rect x="285" y="240" width="15" height="20"/><rect x="310" y="240" width="15" height="20"/>
-                <rect x="175" y="280" width="15" height="20"/><rect x="200" y="280" width="15" height="20"/><rect x="225" y="280" width="15" height="20"/><rect x="260" y="280" width="15" height="20"/><rect x="285" y="280" width="15" height="20"/><rect x="310" y="280" width="15" height="20"/>
-                <rect x="175" y="320" width="15" height="20"/><rect x="200" y="320" width="15" height="20"/><rect x="225" y="320" width="15" height="20"/><rect x="260" y="320" width="15" height="20"/><rect x="285" y="320" width="15" height="20"/><rect x="310" y="320" width="15" height="20"/>
-                <rect x="115" y="270" width="12" height="18"/><rect x="135" y="270" width="12" height="18"/>
-                <rect x="115" y="310" width="12" height="18"/><rect x="135" y="310" width="12" height="18"/>
-                <rect x="115" y="350" width="12" height="18"/><rect x="135" y="350" width="12" height="18"/>
-                <rect x="353" y="270" width="12" height="18"/><rect x="373" y="270" width="12" height="18"/>
-                <rect x="353" y="310" width="12" height="18"/><rect x="373" y="310" width="12" height="18"/>
-                <rect x="353" y="350" width="12" height="18"/><rect x="373" y="350" width="12" height="18"/>
-              </g>
-              <!-- entrance -->
-              <rect x="240" y="370" width="20" height="50" fill="rgba(212,175,55,0.85)"/>
-            </g>
-            <!-- ground line -->
-            <line x1="50" y1="420" x2="450" y2="420" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-            <!-- ship -->
-            <g opacity="0.5">
-              <path d="M 50 460 L 100 460 L 110 445 L 40 445 Z" fill="rgba(212,175,55,0.7)"/>
-              <rect x="65" y="425" width="20" height="20" fill="rgba(255,255,255,0.5)"/>
-            </g>
-          </svg>
-          <!-- floating chip -->
-          <div class="absolute -left-6 top-1/3 bg-white text-navy-900 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 ring-1 ring-slate-200">
-            <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-900 grid place-content-center text-base">⚓</span>
-            <div>
-              <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">Engineering since</div>
-              <div class="text-lg font-display font-bold">1995</div>
-            </div>
-          </div>
-          <div class="absolute -right-4 bottom-10 bg-white text-navy-900 px-4 py-3 rounded-2xl shadow-xl ring-1 ring-slate-200">
-            <div class="text-[10px] font-semibold text-slate-500 uppercase tracking-wide">Status</div>
-            <div class="text-sm font-semibold flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Aktif & Berkembang
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- bottom wave -->
-    <svg class="wave-divider" viewBox="0 0 1440 80" preserveAspectRatio="none">
-      <path d="M0,40 C320,80 720,0 1440,40 L1440,80 L0,80 Z" fill="#fafbfc"/>
-    </svg>
-  </section>
-
-  <!-- ========================================================== STATS -->
-  <section class="-mt-16 relative z-10 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="card card-hover p-6 reveal">
-        <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Total Alumni</div>
-        <div class="mt-2 font-display text-4xl font-bold text-navy-900" data-stat="total_alumni">0</div>
-        <div class="mt-1 text-xs text-slate-500">Tersebar di seluruh nusantara</div>
-      </div>
-      <div class="card card-hover p-6 reveal reveal-delay-1">
-        <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Angkatan</div>
-        <div class="mt-2 font-display text-4xl font-bold text-navy-900" data-stat="total_angkatan">0</div>
-        <div class="mt-1 text-xs text-slate-500">Generasi engineer maritim</div>
-      </div>
-      <div class="card card-hover p-6 reveal reveal-delay-2">
-        <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Bekerja</div>
-        <div class="mt-2 font-display text-4xl font-bold text-gold-600" data-stat="total_bekerja">0</div>
-        <div class="mt-1 text-xs text-slate-500">Industri & korporasi</div>
-      </div>
-      <div class="card card-hover p-6 reveal reveal-delay-3">
-        <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Wirausaha</div>
-        <div class="mt-2 font-display text-4xl font-bold text-gold-600" data-stat="total_wirausaha">0</div>
-        <div class="mt-1 text-xs text-slate-500">Membangun ekonomi maritim</div>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================== MARQUEE -->
-  <section class="mt-16 bg-navy-900 text-white">
-    <div class="marquee py-3">
-      <div class="marquee__track text-sm" id="marquee-track">
-        <span class="opacity-60">Memuat pengumuman...</span>
+  <!-- ================= 2 · STATISTIK ================= -->
+  <section id="statistik" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 relative z-10">
+    <div class="reveal">
+      <div class="flex items-end justify-between flex-wrap gap-3 mb-4">
+        <p class="eyebrow text-gold-700">Angkatan dalam angka</p>
+        <p class="text-xs text-slate-400 font-mono">per Juli 2026</p>
       </div>
+      <div id="statGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <p class="mt-4 text-sm text-slate-500">
+        Tersebar di <span class="font-semibold text-navy-800">6 negara</span> — Indonesia, Singapura, Belanda, Jepang, Uni Emirat Arab, dan Norwegia.
+      </p>
     </div>
   </section>
 
-  <!-- ========================================================== ARTICLES -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+  <!-- ================= 3 · ARTIKEL ================= -->
+  <section id="artikel" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="reveal flex items-end justify-between flex-wrap gap-4 mb-8">
       <div>
-        <div class="badge badge-gold mb-3">Editorial</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
-          Cerita & wawasan terbaru
-        </h2>
-        <p class="mt-2 text-slate-600 max-w-xl">Dari ruang kelas hingga galangan kapal — kisah alumni yang menginspirasi.</p>
+        <p class="eyebrow text-gold-700">Jurnal komunitas</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mt-2">Artikel &amp; Cerita</h2>
+        <p class="text-slate-500 mt-2 max-w-xl">Bacaan dari, oleh, dan untuk alumni — industri maritim, karir, dan kehidupan setelah kampus.</p>
       </div>
-      <a href="/articles.html" class="btn btn-outline btn-sm">Lihat Semua Artikel →</a>
+      <a href="articles.html" class="link-more">Semua artikel
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
     </div>
-
-    <div class="swiper article-swiper">
-      <div class="swiper-wrapper" id="articles-track">
-        <!-- skeleton -->
-        <div class="swiper-slide"><div class="skeleton h-80 rounded-2xl"></div></div>
-        <div class="swiper-slide"><div class="skeleton h-80 rounded-2xl"></div></div>
-        <div class="swiper-slide"><div class="skeleton h-80 rounded-2xl"></div></div>
-      </div>
-      <div class="swiper-pagination !relative !mt-8"></div>
-    </div>
+    <div id="articleGrid" class="grid lg:grid-cols-3 md:grid-cols-2 gap-6"></div>
   </section>
 
-  <!-- ========================================================== JOBS -->
-  <section class="bg-white border-y border-slate-200">
+  <!-- ================= 4 · GALERI ================= -->
+  <section id="galeri" class="bg-white border-y border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+      <div class="reveal flex items-end justify-between flex-wrap gap-4 mb-8">
         <div>
-          <div class="badge badge-navy mb-3">Karir</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
-            Lowongan terkini untuk alumni
-          </h2>
-          <p class="mt-2 text-slate-600 max-w-xl">Posisi pilihan di industri maritim, manufaktur, energi, dan konsultasi.</p>
+          <p class="eyebrow text-gold-700">Galeri</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mt-2">Momen Kebersamaan</h2>
+          <p class="text-slate-500 mt-2 max-w-xl">Setiap bingkai merekam cerita — kuliah, KKN, wisuda, dan reuni.</p>
         </div>
-        <a href="/jobs.html" class="btn btn-outline btn-sm">Semua Lowongan →</a>
+        <a href="gallery.html" class="link-more">Buka galeri
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
       </div>
-
-      <div id="jobs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <div class="skeleton h-44 rounded-2xl"></div>
-        <div class="skeleton h-44 rounded-2xl"></div>
-        <div class="skeleton h-44 rounded-2xl"></div>
-      </div>
+      <div id="galleryGrid" class="masonry reveal"></div>
     </div>
   </section>
 
-  <!-- ========================================================== EVENTS -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <div class="flex items-end justify-between flex-wrap gap-4 mb-10">
+  <!-- ================= 5 · KARIR ================= -->
+  <section id="karir" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="reveal flex items-end justify-between flex-wrap gap-4 mb-8">
       <div>
-        <div class="badge badge-gold mb-3">Agenda</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-900 tracking-tight">
-          Kegiatan yang akan datang
-        </h2>
-        <p class="mt-2 text-slate-600 max-w-xl">Reuni, kuliah tamu, sharing session — jangan sampai ketinggalan.</p>
+        <p class="eyebrow text-gold-700">Karir</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mt-2">Peluang Terbaru</h2>
+        <p class="text-slate-500 mt-2 max-w-xl">Lowongan di industri maritim, galangan, dan offshore — dikurasi dari, oleh, dan untuk alumni.</p>
       </div>
-      <a href="/events.html" class="btn btn-outline btn-sm">Kalender Lengkap →</a>
+      <a href="jobs.html" class="link-more">Semua lowongan
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
     </div>
+    <div id="jobList" class="grid md:grid-cols-2 gap-4"></div>
+  </section>
 
-    <div class="swiper events-swiper">
-      <div class="swiper-wrapper" id="events-track">
-        <div class="swiper-slide"><div class="skeleton h-72 rounded-2xl"></div></div>
-        <div class="swiper-slide"><div class="skeleton h-72 rounded-2xl"></div></div>
+  <!-- ================= 6 · AGENDA ================= -->
+  <section id="agenda" class="bg-navy-950 text-white relative overflow-hidden">
+    <svg id="agendaWaves" class="draw absolute inset-0 w-full h-full opacity-40 pointer-events-none" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4 reveal">
+        <p class="eyebrow text-gold-400">Agenda</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold mt-2">Acara Mendatang</h2>
+        <p class="text-slate-300 mt-3">Reuni, gathering, dan sharing session. Catat tanggalnya, jangan sampai terlewat.</p>
+        <a href="events.html" class="btn btn-gold mt-6">
+          Kalender lengkap
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </a>
+      </div>
+      <div class="lg:col-span-8 reveal">
+        <div id="eventList" class="space-y-3"></div>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================== CTA -->
-  <section class="px-4 sm:px-6 lg:px-8 pb-24">
-    <div class="max-w-6xl mx-auto rounded-3xl overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-navy-700 text-white relative">
-      <div aria-hidden="true" class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top_right,#d4af37_0,transparent_50%)]"></div>
-      <div class="relative px-8 py-16 lg:px-16 lg:py-20 grid lg:grid-cols-5 gap-10 items-center">
-        <div class="lg:col-span-3">
-          <div class="badge badge-gold mb-4">Bergabunglah</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-semibold leading-tight">
-            Sudah jadi alumni? <br/>
-            <span class="text-gold-400 italic">Mari satukan jejak.</span>
-          </h2>
-          <p class="mt-4 text-slate-300 max-w-xl">
-            Daftar gratis sekarang — perbarui profilmu, baca artikel sesama alumni,
-            temukan kesempatan karir, dan jangan lewatkan reuni angkatan.
-          </p>
+  <!-- ================= CLOSING CTA ================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="reveal card p-8 sm:p-12 text-center bg-gradient-to-br from-white to-slate-50">
+      <p class="eyebrow text-gold-700">Tetap terhubung</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-950 mt-3 max-w-2xl mx-auto">
+        Perbarui profilmu agar rekan seangkatan mudah menemukanmu.
+      </h2>
+      <p class="text-slate-500 mt-3 max-w-xl mx-auto">Sudah pindah kota atau ganti perusahaan? Beri kabar — biar direktori 2016 selalu akurat.</p>
+      <div class="mt-7 flex flex-wrap gap-3 justify-center">
+        <a href="register.html" class="btn btn-primary">Daftar sekarang</a>
+        <a href="profile.html" class="btn btn-ghost">Perbarui profil</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7 · FOOTER ================= -->
+  <footer class="bg-navy-950 text-slate-300 relative overflow-hidden">
+    <svg id="footerWaves" class="draw absolute inset-x-0 bottom-0 w-full h-40 opacity-30 pointer-events-none" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="lg:col-span-1">
+          <a href="#top" class="flex items-center gap-3 text-white">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 grid place-content-center text-navy-950">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1 .6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76"/><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/></svg>
+            </span>
+            <span class="font-display font-semibold text-white leading-tight">Portal Alumni<br/>TP UNDIP 2016</span>
+          </a>
+          <p class="text-sm text-slate-400 mt-4 max-w-xs">Dibuat oleh dan untuk keluarga besar Teknik Perkapalan Universitas Diponegoro Angkatan 2016.</p>
         </div>
-        <div class="lg:col-span-2 flex lg:justify-end">
-          <div class="flex flex-wrap gap-3">
-            <a href="/register.html" class="btn btn-gold">Daftar Sekarang</a>
-            <a href="/login.html"    class="btn bg-white/10 hover:bg-white/20 text-white ring-1 ring-white/20">Sudah Punya Akun?</a>
+
+        <div>
+          <h3 class="eyebrow text-gold-400 mb-4">Jelajahi</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="alumni.html" class="hover:text-white transition">Direktori Alumni</a></li>
+            <li><a href="articles.html" class="hover:text-white transition">Artikel</a></li>
+            <li><a href="gallery.html" class="hover:text-white transition">Galeri</a></li>
+            <li><a href="jobs.html" class="hover:text-white transition">Lowongan Kerja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="eyebrow text-gold-400 mb-4">Komunitas</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="events.html" class="hover:text-white transition">Agenda Kegiatan</a></li>
+            <li><a href="forms.html" class="hover:text-white transition">Formulir</a></li>
+            <li><a href="register.html" class="hover:text-white transition">Pendaftaran</a></li>
+            <li><a href="login.html" class="hover:text-white transition">Masuk</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="eyebrow text-gold-400 mb-4">Terhubung</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#" class="hover:text-white transition inline-flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>Instagram</a></li>
+            <li><a href="#" class="hover:text-white transition inline-flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li>
+            <li><a href="#" class="hover:text-white transition inline-flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>Email panitia</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-xs text-slate-500 font-mono">© <span id="year"></span> Alumni Teknik Perkapalan · Universitas Diponegoro · Angkatan 2016</p>
+        <p class="text-xs text-slate-600 font-mono">Purwarupa — data pada halaman ini masih contoh.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div id="lb" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button id="lbClose" class="absolute top-4 right-4 text-white/80 hover:text-white p-2" aria-label="Tutup">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <button id="lbPrev" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-3" aria-label="Sebelumnya">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button id="lbNext" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white p-3" aria-label="Berikutnya">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    <figure class="w-[92vw] max-w-2xl">
+      <div id="lbFrame" class="aspect-[4/3] rounded-xl overflow-hidden shadow-2xl"></div>
+      <figcaption id="lbCap" class="text-center text-white/85 text-sm mt-4 font-mono"></figcaption>
+    </figure>
+  </div>
+
+  <script>
+  (function(){
+    'use strict';
+    const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $  = (s, r=document) => r.querySelector(s);
+    const el = (t, c) => { const n=document.createElement(t); if(c) n.className=c; return n; };
+    const BULAN = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    const fmt = (iso) => { const d=new Date(iso); return `${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`; };
+
+    // Duotone palettes (navy → gold family) for banners & tiles
+    const DUO = [
+      ['#0f2439','#b98a2b'], ['#15314c','#cf9f38'], ['#1d3f5e','#946e1f'],
+      ['#0a1a2f','#e6c463'], ['#2a5580','#cf9f38'], ['#15314c','#b98a2b'],
+    ];
+
+    /* ---------- MOCK DATA (angkatan 2016) ---------- */
+    const STATS = [
+      { label:'Alumni terdaftar', value:124, suffix:'' },
+      { label:'Terserap kerja',   value:92,  suffix:'%' },
+      { label:'Perusahaan',       value:71,  suffix:'' },
+      { label:'Kota domisili',    value:28,  suffix:'' },
+    ];
+
+    const ARTICLES = [
+      { kategori:'Karir',     judul:'Dari ruang kelas ke galangan: lima tahun pertama di PT PAL', cuplikan:'Cerita jatuh-bangun meniti karir sebagai naval architect, dari fresh graduate hingga memimpin tim desain lambung.', penulis:'Andi Rahmat', tanggal:'2026-07-02', tone:0 },
+      { kategori:'Komunitas', judul:'Reuni akbar 2016: menyatukan kembali satu haluan',            cuplikan:'Delapan tahun berlalu, ratusan cerita, satu angkatan. Rekap hangat dari pertemuan terbesar sejak wisuda.', penulis:'Panitia Reuni', tanggal:'2026-06-18', tone:1 },
+      { kategori:'Industri',  judul:'Kapal ramah lingkungan dan peluang baru buat naval architect', cuplikan:'Regulasi emisi IMO menggeser desain kapal. Ke mana arah industri, dan keahlian apa yang perlu disiapkan?', penulis:'Sarah Wijaya', tanggal:'2026-05-30', tone:2 },
+    ];
+
+    const JOBS = [
+      { posisi:'Naval Architect',     perusahaan:'PT PAL Indonesia',        lokasi:'Surabaya', tipe:'Full-time', tanggal:'2026-07-14' },
+      { posisi:'Marine Engineer',     perusahaan:'Wintermar Offshore',      lokasi:'Jakarta',  tipe:'Kontrak',   tanggal:'2026-07-11' },
+      { posisi:'Hull Design Engineer',perusahaan:'Batamec Shipyard',        lokasi:'Batam',    tipe:'Full-time', tanggal:'2026-07-08' },
+      { posisi:'QA/QC Inspector',     perusahaan:'Biro Klasifikasi Indonesia', lokasi:'Jakarta', tipe:'Full-time', tanggal:'2026-07-05' },
+    ];
+
+    const EVENTS = [
+      { judul:'Sharing session: meniti karir di industri offshore', tanggal:'2026-08-15', waktu:'19.30 WIB', lokasi:'Online · Zoom' },
+      { judul:'Reuni akbar 8 tahun Angkatan 2016',                  tanggal:'2026-08-30', waktu:'09.00 WIB', lokasi:'Semarang' },
+      { judul:'Family gathering & fun sailing',                     tanggal:'2026-09-20', waktu:'07.00 WIB', lokasi:'Marina, Semarang' },
+    ];
+
+    const GALLERY = [
+      { judul:'Wisuda angkatan',      tahun:'2021', tone:0, ratio:'4/5' },
+      { judul:'KKN pesisir Jepara',   tahun:'2019', tone:3, ratio:'4/3' },
+      { judul:'Kunjungan galangan',   tahun:'2018', tone:1, ratio:'1/1' },
+      { judul:'Reuni Semarang',       tahun:'2023', tone:4, ratio:'4/3' },
+      { judul:'Praktikum towing tank',tahun:'2018', tone:2, ratio:'4/5' },
+      { judul:'Malam keakraban',      tahun:'2017', tone:5, ratio:'1/1' },
+      { judul:'Sidang tugas akhir',   tahun:'2020', tone:0, ratio:'4/3' },
+      { judul:'Fun sailing',          tahun:'2022', tone:4, ratio:'4/5' },
+    ];
+
+    /* ---------- Signature: sheer / waterline motif ---------- */
+    function buildWaves(svg, { count, w, h, colors }){
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      const NS = 'http://www.w3.org/2000/svg';
+      for(let i=0;i<count;i++){
+        const y = (h/(count+1))*(i+1);
+        const amp = 12 + (i%3)*7;
+        const d = `M -40 ${y.toFixed(1)} C ${(w*0.22).toFixed(0)} ${(y-amp).toFixed(1)}, ${(w*0.4).toFixed(0)} ${(y+amp).toFixed(1)}, ${(w*0.58).toFixed(0)} ${(y-amp*0.5).toFixed(1)} S ${(w+20)} ${(y+amp*0.5).toFixed(1)}, ${(w+40)} ${y.toFixed(1)}`;
+        const p = document.createElementNS(NS,'path');
+        p.setAttribute('d', d);
+        p.setAttribute('pathLength','1');
+        p.setAttribute('class','wave-line');
+        p.style.setProperty('--i', i);
+        p.style.stroke = colors[i % colors.length];
+        p.style.opacity = (0.35 + (i%4)*0.12).toFixed(2);
+        svg.appendChild(p);
+      }
+    }
+    buildWaves($('#heroWaves'),   { count:11, w:600, h:600, colors:['#e6c463','#cf9f38','#ffffff'] });
+    buildWaves($('#agendaWaves'), { count:10, w:1200, h:500, colors:['#e6c463','#2a5580'] });
+    buildWaves($('#footerWaves'), { count:5,  w:1200, h:160, colors:['#e6c463','#2a5580'] });
+
+    // Duotone SVG banner (for article thumbs & lightbox)
+    function duotoneSVG(tone, motif=true){
+      const [a,b] = DUO[tone % DUO.length];
+      const m = motif ? `
+        <g fill="none" stroke="#fff" stroke-width="1" opacity="0.28">
+          <path d="M-20 130 C 90 100, 180 160, 280 120 S 460 150, 520 130"/>
+          <path d="M-20 160 C 90 132, 180 190, 280 150 S 460 180, 520 160"/>
+          <path d="M-20 190 C 90 164, 180 218, 280 180 S 460 208, 520 190"/>
+          <path d="M-20 100 C 90 74, 180 128, 280 92 S 460 120, 520 100"/>
+        </g>` : '';
+      return `data:image/svg+xml;utf8,` + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+           <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+             <stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/>
+           </linearGradient></defs>
+           <rect width="400" height="260" fill="url(#g)"/>${m}
+           <circle cx="330" cy="60" r="46" fill="#fff" opacity="0.06"/>
+         </svg>`);
+    }
+
+    /* ---------- Render: Statistik ---------- */
+    const statGrid = $('#statGrid');
+    STATS.forEach(s => {
+      const c = el('div','stat-card card p-6');
+      c.innerHTML = `
+        <div class="font-display text-4xl sm:text-5xl font-semibold text-navy-950 tabular-nums"
+             data-count="${s.value}" data-suffix="${s.suffix}">0${s.suffix}</div>
+        <div class="mt-2 text-sm font-medium text-slate-500">${s.label}</div>`;
+      statGrid.appendChild(c);
+    });
+
+    /* ---------- Render: Artikel ---------- */
+    const artGrid = $('#articleGrid');
+    ARTICLES.forEach(a => {
+      const card = el('a','art-card card overflow-hidden group');
+      card.href = 'article.html';
+      card.innerHTML = `
+        <div class="duotone aspect-[16/9] bg-navy-900">
+          <img src="${duotoneSVG(a.tone)}" alt="" class="w-full h-full object-cover"/>
+        </div>
+        <div class="p-6">
+          <span class="badge badge-gold">${a.kategori}</span>
+          <h3 class="font-display text-xl font-semibold text-navy-950 mt-3 leading-snug group-hover:text-navy-700 transition">${a.judul}</h3>
+          <p class="text-slate-500 text-sm mt-2 leading-relaxed">${a.cuplikan}</p>
+          <div class="mt-5 flex items-center gap-2 text-xs text-slate-400 font-mono">
+            <span>${a.penulis}</span><span>·</span><span>${fmt(a.tanggal)}</span>
           </div>
+        </div>`;
+      artGrid.appendChild(card);
+    });
+
+    /* ---------- Render: Karir ---------- */
+    const jobList = $('#jobList');
+    JOBS.forEach(j => {
+      const row = el('a','job-row card p-5 flex items-start gap-4');
+      row.href = 'jobs.html';
+      row.innerHTML = `
+        <span class="shrink-0 w-11 h-11 rounded-xl bg-navy-950 text-gold-400 grid place-content-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </span>
+        <div class="min-w-0 flex-1">
+          <h3 class="font-semibold text-navy-950 leading-snug">${j.posisi}</h3>
+          <p class="text-sm text-slate-500 mt-0.5">${j.perusahaan}</p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <span class="badge badge-navy">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              ${j.lokasi}
+            </span>
+            <span class="badge badge-gold">${j.tipe}</span>
+            <span class="text-xs text-slate-400 font-mono ml-auto">${fmt(j.tanggal)}</span>
+          </div>
+        </div>`;
+      jobList.appendChild(row);
+    });
+
+    /* ---------- Render: Agenda ---------- */
+    const evList = $('#eventList');
+    EVENTS.forEach(e => {
+      const d = new Date(e.tanggal);
+      const row = el('div','flex items-center gap-4 rounded-xl bg-white/5 hover:bg-white/10 transition border border-white/10 p-4');
+      row.innerHTML = `
+        <div class="shrink-0 w-16 text-center">
+          <div class="font-display text-3xl font-semibold text-gold-400 leading-none">${d.getDate()}</div>
+          <div class="eyebrow text-slate-400 mt-1">${BULAN[d.getMonth()]} ${d.getFullYear()}</div>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="w-px self-stretch bg-white/10"></div>
+        <div class="min-w-0">
+          <h3 class="font-semibold text-white leading-snug">${e.judul}</h3>
+          <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-300">
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>${e.waktu}
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${e.lokasi}
+            </span>
+          </div>
+        </div>`;
+      evList.appendChild(row);
+    });
 
-  <div id="footer"></div>
+    /* ---------- Render: Galeri ---------- */
+    const galGrid = $('#galleryGrid');
+    GALLERY.forEach((g, i) => {
+      const tile = el('button','g-tile');
+      tile.setAttribute('aria-label', `${g.judul} ${g.tahun}`);
+      tile.dataset.index = i;
+      tile.innerHTML = `
+        <div class="aspect-[${g.ratio}] bg-navy-900">
+          <img src="${duotoneSVG(g.tone)}" alt="" class="w-full h-full object-cover"/>
+        </div>
+        <div class="cap">
+          <div class="text-sm font-semibold leading-tight">${g.judul}</div>
+          <div class="eyebrow text-gold-300/90 mt-0.5">${g.tahun}</div>
+        </div>`;
+      tile.addEventListener('click', () => openLB(i));
+      galGrid.appendChild(tile);
+    });
 
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script type="module" src="/src/pages/home.js"></script>
+    /* ---------- Lightbox ---------- */
+    const lb = $('#lb'), lbFrame = $('#lbFrame'), lbCap = $('#lbCap');
+    let lbi = 0;
+    function renderLB(){
+      const g = GALLERY[lbi];
+      lbFrame.innerHTML = `<img src="${duotoneSVG(g.tone)}" alt="${g.judul}" class="w-full h-full object-cover"/>`;
+      lbCap.textContent = `${g.judul} · ${g.tahun}`;
+    }
+    function openLB(i){ lbi=i; renderLB(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeLB(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+    function step(n){ lbi=(lbi+n+GALLERY.length)%GALLERY.length; renderLB(); }
+    $('#lbClose').addEventListener('click', closeLB);
+    $('#lbPrev').addEventListener('click', () => step(-1));
+    $('#lbNext').addEventListener('click', () => step(1));
+    lb.addEventListener('click', (e) => { if(e.target===lb) closeLB(); });
+    document.addEventListener('keydown', (e) => {
+      if(!lb.classList.contains('open')) return;
+      if(e.key==='Escape') closeLB();
+      if(e.key==='ArrowLeft') step(-1);
+      if(e.key==='ArrowRight') step(1);
+    });
+
+    /* ---------- Count-up ---------- */
+    function countUp(node){
+      const target = +node.dataset.count, suffix = node.dataset.suffix || '';
+      if(RM){ node.textContent = target + suffix; return; }
+      const dur = 1400, start = performance.now();
+      (function tick(now){
+        const t = Math.min(1, (now-start)/dur), e = 1-Math.pow(1-t,3);
+        node.textContent = Math.round(target*e) + suffix;
+        if(t<1) requestAnimationFrame(tick);
+      })(performance.now());
+    }
+    const statObs = new IntersectionObserver((ents) => {
+      ents.forEach(en => { if(en.isIntersecting){ en.target.querySelectorAll('[data-count]').forEach(countUp); statObs.unobserve(en.target); } });
+    }, { threshold:0.4 });
+    statObs.observe(statGrid);
+
+    /* ---------- Reveal on scroll ---------- */
+    const revObs = new IntersectionObserver((ents) => {
+      ents.forEach(en => { if(en.isIntersecting){ en.target.classList.add('in'); revObs.unobserve(en.target); } });
+    }, { threshold:0.12 });
+    document.querySelectorAll('.reveal').forEach(n => revObs.observe(n));
+
+    /* ---------- Mobile menu ---------- */
+    const menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
+    }));
+
+    /* ---------- Misc ---------- */
+    $('#year').textContent = new Date().getFullYear();
+  })();
+  </script>
 </body>
 </html>
